@@ -1512,6 +1512,27 @@ html body.bdf-themed.lab031-site.noglow .weekly-hub .weekly-card{box-shadow:none
 @media(max-width:700px){.bdf-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body.bdf-themed.lab031-site.lay-scoreboard :is(#list,#top2) .card{grid-template-columns:52px minmax(0,1fr) 58px!important;gap:8px!important;padding:8px!important}html body.bdf-themed.lab031-site.lay-scoreboard .card .ph{width:52px!important;height:58px!important}html body.bdf-themed.lab031-site.lay-scoreboard .card .tot{font-size:clamp(27px,7vw,var(--s-num))!important}}
 @media(prefers-reduced-motion:reduce){html body.bdf-themed.lab031-site *,html body.bdf-themed.lab031-site *::before,html body.bdf-themed.lab031-site *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="bdf-management-v4">
+html body.bdf-themed.lab031-site #adm .v10-admin-mc-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+html body.bdf-themed.lab031-site .btn.bdf-danger{background:var(--panel)!important;color:var(--ptx)!important;border:1px solid #c95050!important;min-height:36px;font-weight:800!important}
+html body.bdf-themed.lab031-site #adm .v10-admin-mc-actions .bdf-danger{grid-column:1/-1}
+html body.bdf-themed.lab031-site .btn.bdf-danger:hover{background:#a53030!important;color:#fff!important}
+.bdf-delete-summary{display:flex;gap:15px;align-items:center;padding:12px 0}.bdf-delete-summary img,.bdf-delete-summary .v10-avatar{width:70px;height:70px;object-fit:cover;border-radius:8px!important}
+html body.bdf-themed.lab031-site #v10-duels .bdf-duel-arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,90px) minmax(0,1fr);align-items:center;gap:clamp(6px,2vw,22px);background:var(--bg)!important;padding:clamp(8px,2vw,24px)!important;border-radius:var(--r)!important}
+.bdf-duel-card{min-width:0;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.8vw,20px);border:1px solid var(--line);border-top:4px solid var(--duel-tone,var(--acc));border-radius:var(--r);background:var(--panel);color:var(--ptx);text-align:center;overflow:hidden}
+.bdf-duel-rank{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:clamp(10px,1.25vw,13px);font-weight:800}.bdf-duel-rank b{padding:4px 7px;border-radius:5px;background:var(--bg);color:var(--tx)!important}
+.bdf-duel-photo{width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 87%,var(--ptx));display:grid;place-items:center}
+html body.bdf-themed.lab031-site .bdf-duel-photo img,html body.bdf-themed.lab031-site .bdf-duel-photo .v10-avatar{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border:0!important;border-radius:0!important;display:grid;place-items:center;font-size:clamp(36px,8vw,88px)}
+.bdf-duel-name{font:800 clamp(18px,3vw,32px)/1.1 var(--ft),Impact,sans-serif;overflow-wrap:anywhere}.bdf-duel-titles{display:grid;gap:1px;padding:6px 0;border-bottom:1px solid var(--line)}.bdf-duel-titles b{font:700 clamp(25px,4vw,48px)/1 var(--ft),Impact,sans-serif}.bdf-duel-titles small{font-size:10px;letter-spacing:.12em}
+.bdf-duel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.bdf-duel-metrics>div{display:grid;gap:3px;border:1px solid var(--line);border-radius:7px;padding:8px 3px}.bdf-duel-metrics b{font:700 clamp(18px,3vw,28px)/1 var(--ft),Impact,sans-serif}.bdf-duel-metrics small{font-size:10px;line-height:1.25;overflow-wrap:anywhere}.bdf-duel-general{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px}.bdf-duel-pick{display:grid;text-align:left;gap:4px;font-size:11px;color:var(--pmut)}.bdf-duel-pick select{width:100%;font-size:12px!important;padding:6px}
+html body.bdf-themed.lab031-site #v10-duels .bdf-duel-score span{color:var(--pageacc)!important;font:900 clamp(25px,5vw,55px)/1 var(--ft),Impact,sans-serif!important}
+html body.bdf-themed.lab031-site #v10-duels .bdf-duel-score b{color:var(--tx)!important;font-size:clamp(16px,2.4vw,28px);white-space:nowrap}
+html body.bdf-themed.lab031-site #v10-duels .bdf-duel-score small{color:var(--mut)!important}
+.weekly-editor-add{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin:10px 0}.weekly-editor-add label{flex:1 1 180px;min-width:0}.weekly-editor-add select{width:100%}.weekly-editor-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto auto;align-items:center;gap:7px}.weekly-editor-head img,.weekly-editor-head .v10-avatar{width:48px;height:48px;object-fit:cover;border-radius:6px!important}.weekly-editor-head strong,.weekly-editor-head small{display:block;overflow-wrap:anywhere}.weekly-editor-row details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}.weekly-editor-row summary{cursor:pointer;font-weight:700}
+html body.bdf-themed.lab031-site .weekly-hub .weekly-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);grid-template-columns:none;gap:12px;overflow-x:auto;overflow-y:hidden;padding:23px 6px 30px!important;scroll-snap-type:x proximity;scrollbar-color:var(--line) transparent}
+html body.bdf-themed.lab031-site .weekly-hub .weekly-card{scroll-snap-align:start;min-width:0}
+@media(max-width:560px){html body.bdf-themed.lab031-site #v10-duels .bdf-duel-arena{grid-template-columns:minmax(0,1fr) 37px minmax(0,1fr);gap:4px;padding:6px!important}.bdf-duel-card{padding:6px;gap:6px}.bdf-duel-metrics{grid-template-columns:1fr}.bdf-duel-general{display:grid;justify-content:center}.bdf-duel-photo{aspect-ratio:1}.bdf-duel-rank{font-size:10px}.bdf-duel-rank b{padding:2px 3px}.bdf-duel-name{font-size:18px}.bdf-duel-pick select{min-height:36px!important;font-size:11px!important}.weekly-editor-head{grid-template-columns:40px minmax(0,1fr) auto auto;gap:4px}.weekly-editor-head .bdf-danger{grid-column:2/-1}.weekly-editor-head img,.weekly-editor-head .v10-avatar{width:40px;height:40px}html body.bdf-themed.lab031-site .weekly-hub .weekly-grid{grid-auto-columns:calc((100% - 20px)/3);gap:8px}}
+</style>
 </head>
 <body>
 <div id="pvbar" class="abar" hidden style="top:36px;background:#7c3aed;color:#fff"></div>
@@ -2437,7 +2458,7 @@ function form(id){
  <label>Títulos sem ano confirmado (opcional)</label><input id="fUnknown" type="number" min="0" step="1" value="${Math.max(0,+m.unknownTitles||0)}"><p class="hint">Use este campo para títulos reais cujo ano ainda não é conhecido. Eles contam na classificação, mas não são atribuídos a nenhum ano.</p><label>Histórico de títulos por ano (somente admin)</label><div id="fR">${rows.map(r=>rowH(r[0],r[1])).join('')}</div>
  <button class="btn" id="addRow" type="button">+ Ano</button>
  <p class="hint">Deixe a quantidade em 0 para ignorar o ano.</p>
- <div class="act"><button class="btn on" data-save="${id||''}">Salvar</button></div>`,true);
+ <div class="act"><button class="btn on" data-save="${id||''}">Salvar</button>${id?`<button class="btn bdf-danger" data-del="${esc(id)}">Excluir MC</button>`:''}</div>`,true);
 }
 const rowH=(y,n)=>`<div class="row"><input type="number" placeholder="Ano" value="${y}"><input type="number" min="0" placeholder="Títulos" value="${n}"><button class="btn" type="button" data-rm aria-label="Remover ano">✕</button></div>`;
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),w=300,h=400;c.width=w;c.height=h;const x=c.getContext('2d');
@@ -2988,7 +3009,11 @@ function matchup(){
   :duelAuto
    ?'<span>Destaques automáticos · um confronto registrado a cada 5 segundos. Escolha os MCs para pausar.</span>'
    :'<span>Comparação manual · rotação pausada.</span><button type="button" class="v10-duel-resume" data-v10-duels-resume>Retomar destaques</button>';
- return '<section class="v10-section" id="v10-duels" aria-live="off"><div class="v10-eyebrow">Histórico de resultados</div><h2>Confronto Direto</h2><div class="v10-duel-mode">'+caption+'</div><div class="v10-compare"><div class="v10-fighter">'+avatars(a)+'<select data-v10-compare="A" aria-label="Primeiro MC">'+options(a.id)+'</select><strong>'+history.a+' vitórias · '+duelPct(history.matches.length,history.aRate)+' nos duelos</strong><small>'+duelPct(careerA.games,careerA.winRate)+' geral</small></div><div class="v10-vs"><span>VS</span><b>'+history.a+' × '+history.b+'</b><small>'+history.matches.length+' duelo(s)</small></div><div class="v10-fighter">'+avatars(b)+'<select data-v10-compare="B" aria-label="Segundo MC">'+options(b.id)+'</select><strong>'+history.b+' vitórias · '+duelPct(history.matches.length,history.bRate)+' nos duelos</strong><small>'+duelPct(careerB.games,careerB.winRate)+' geral</small></div></div><details class="v10-details"><summary>Histórico de duelos</summary>'+(history.matches.length?history.matches.map(x=>'<p>'+h(x.date||'')+' · '+h(x.edition)+' · '+h(x.winner)+' venceu · '+h(x.score)+'</p>').join(''):'<p>Não há duelos publicados entre esses MCs. Os resultados não são presumidos.</p>')+'</details><small class="hint">Inclui confrontos publicados e resultados antigos cadastrados manualmente. Double Three conta nas estatísticas gerais, mas não como duelo individual. Win rate calculado apenas sobre partidas registradas.</small></section>';
+ const fighter=(m,side,wins,rate,careerInfo)=>{
+ const tier=TIERS[tierOf(total(m))],tone=tier?.glow||tier?.col||'#ff8a1f',pos=data.filter(x=>total(x)>0).slice().sort((a,b)=>total(b)-total(a)||a.name.localeCompare(b.name)).findIndex(x=>x.id===m.id)+1;
+ return '<article class="bdf-duel-card" style="--duel-tone:'+h(tone)+'"><div class="bdf-duel-rank"><span>'+h(tier?.n||'MC')+'</span><b>'+(pos?'#'+pos:'SEM TÍTULO')+'</b></div><button type="button" class="bdf-duel-photo" data-v10-profile="'+h(m.id)+'" aria-label="Perfil de '+h(m.name)+'">'+avatars(m)+'</button><div class="bdf-duel-name">'+h(m.name)+'</div><div class="bdf-duel-titles"><b>'+total(m)+'</b><small>TÍTULOS</small></div><div class="bdf-duel-metrics"><div><b>'+wins+'</b><small>Vitórias no duelo</small></div><div><b>'+duelPct(history.matches.length,rate)+'</b><small>Aproveitamento</small></div></div><div class="bdf-duel-general"><span>Aproveitamento geral</span><b>'+duelPct(careerInfo.games,careerInfo.winRate)+'</b></div><label class="bdf-duel-pick">Trocar MC<select data-v10-compare="'+side+'" aria-label="'+(side==='A'?'Primeiro MC':'Segundo MC')+'">'+options(m.id)+'</select></label></article>';
+};
+return '<section class="v10-section" id="v10-duels" aria-live="off"><div class="v10-eyebrow">Histórico de resultados</div><h2>Confronto Direto</h2><div class="v10-duel-mode">'+caption+'</div><div class="v10-compare bdf-duel-arena">'+fighter(a,'A',history.a,history.aRate,careerA)+'<div class="v10-vs bdf-duel-score"><span>VS</span><b>'+history.a+' × '+history.b+'</b><small>'+history.matches.length+' duelo(s)</small></div>'+fighter(b,'B',history.b,history.bRate,careerB)+'</div><details class="v10-details"><summary>Histórico de duelos</summary>'+(history.matches.length?history.matches.map(x=>'<p>'+h(x.date||'')+' · '+h(x.edition)+' · '+h(x.winner)+' venceu · '+h(x.score)+'</p>').join(''):'<p>Não há duelos publicados entre esses MCs. Os resultados não são presumidos.</p>')+'</details><small class="hint">Resultados documentados. Double Three entra nas estatísticas gerais, mas não como duelo individual.</small></section>';
 }
 function refreshDuel(){
  const section=el('#v10-duels');
@@ -3002,15 +3027,98 @@ function annual(){
 function editionGroups(){const cfg=v10();if(!Array.isArray(cfg.editionHighlights))cfg.editionHighlights=[];if(cfg.weeklyEditionId&&Array.isArray(cfg.weeklyHighlights)&&!cfg.editionHighlights.some(g=>g.editionId===cfg.weeklyEditionId))cfg.editionHighlights.push({editionId:cfg.weeklyEditionId,entries:cfg.weeklyHighlights});return cfg.editionHighlights;}
 let weeklyAdminEdition='';
 const weeklyLabel=id=>{const b=BRACKETS.find(x=>x.id===id);return b?bdfEditionLabel(b)+' · '+(core.bracketRounds(b).at(-1)?.[0]?.result?.winner||b.title):'Edição arquivada';};
+function removalPlan(doc,id){
+ const m=doc.data.find(x=>x.id===id);if(!m)return {error:'MC não encontrado.'};
+ const key=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/²/g,'2').replace(/^mc\s+/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const names=new Set([m.name,...(m.aliases||[])].map(key)),same=n=>names.has(key(n));
+ const v=doc.cfg?.v10||{},archive=v.editionArchive||{};
+ const brackets=(doc.brackets||[]).filter(b=>b.titleLink?.mcId===id||[...(b.players||[]),...Object.values(b.triples||{}),...(b.playIn?.players||[]),...Object.values(b.results||{}).map(r=>r?.winner)].some(same));
+ const historic=!!(m.archiveEditionIds?.length||m.historicEditions?.length||String(m.id).startsWith('hist2026-')||(archive.catalog||[]).some(e=>e.claims?.some(c=>c.mcIds?.includes(id)||c.names?.some(same)))||(archive.teamMatches||[]).some(e=>[...(e.winnerIds||[]),...(e.otherIds||[])].includes(id))||(archive.specialUnnumbered||[]).some(e=>e.mcId===id)||(v.manualDuels||[]).some(d=>/^(hist2026-|arc26-)/.test(d.id)&&[d.aId,d.bId,d.winnerId].includes(id)));
+ const historicalNames=['Bruno Rodriguês','Jeffinho','Brandon','Maldonado','JR','Jr Final','BOB','Dia','Japa','JVV','Mad Dog','Jaime','Naan','Son','Ezinho','Valdir','LK','Vieira Zr','Mopa','R10','Verissimo','Rafael','Amaury','Vitin','Pelé','Pelé MilFlows','MilFlows'];
+ if(brackets.length||historic||historicalNames.some(same))return {error:'Este MC está ligado a '+(brackets.length?brackets.length+' chaveamento(s)':'registros históricos')+'. Corrija esses vínculos antes de excluir para preservar os resultados de outros MCs.',brackets:brackets.map(b=>b.title)};
+ const copy=JSON.parse(JSON.stringify(doc));copy.cfg||={};const cfg=copy.cfg.v10||{},counts={duels:0,highlights:0,gallery:0,annual:0};
+ copy.data=copy.data.filter(x=>x.id!==id);
+ const removeRefs=a=>(a||[]).filter(x=>x.mcId!==id);
+ for(const g of cfg.editionHighlights||[]){const before=g.entries?.length||0;g.entries=removeRefs(g.entries);counts.highlights+=before-g.entries.length;}
+ cfg.weeklyHighlights=removeRefs(cfg.weeklyHighlights);
+ const old=cfg.manualDuels||[];cfg.manualDuels=old.filter(x=>![x.aId,x.bId,x.winnerId].includes(id));counts.duels=old.length-cfg.manualDuels.length;
+ for(const g of copy.gallery||[]){if((g.mcIds||[]).includes(id)||(g.tags||[]).some(x=>x.mcId===id))counts.gallery++;g.mcIds=(g.mcIds||[]).filter(x=>x!==id);g.tags=removeRefs(g.tags);}
+ for(const s of Object.values(cfg.seasons||{})){if(s.participants?.includes(id)||s.adjustments?.[id])counts.annual++;s.participants=(s.participants||[]).filter(x=>x!==id);if(s.adjustments)delete s.adjustments[id];}
+ for(const k of ['compareA','compareB','featuredMC'])if(cfg[k]===id){delete cfg[k];if(k==='featuredMC')delete cfg.featuredVideoUrl;}
+ copy.champions2026=(copy.champions2026||[]).filter(x=>x!==id);
+ if(Array.isArray(copy.titleRecords))copy.titleRecords=copy.titleRecords.filter(x=>x.mcId!==id);
+ copy.cfg.v10=cfg;return {copy,counts,name:m.name};
+}
+function deleteMCDialog(id){
+ if(!canAdmin)return loginForm();const m=mc(id);if(!m)return;const p=removalPlan(snapshot(),id);
+ if(p.error){open('<h2>Exclusão protegida</h2><p>'+h(m.name)+'</p><p class="hint">'+h(p.error)+'</p>'+(p.brackets?.length?'<ul>'+p.brackets.map(b=>'<li>'+h(b)+'</li>').join('')+'</ul>':'')+'<button class="btn" data-bdf-delete-cancel>Voltar</button>',true);return;}
+ open('<h2>Excluir MC</h2><div class="bdf-delete-summary">'+avatars(m)+'<div><strong>'+h(m.name)+'</strong><p>'+total(m)+' título(s)</p></div></div><p>Remover este perfil e seus títulos? Os demais MCs e as mídias da galeria serão preservados.</p><p class="hint">Vínculos secundários removidos: '+p.counts.duels+' confronto(s) avulso(s), '+p.counts.highlights+' destaque(s), '+p.counts.gallery+' registro(s) de galeria, '+p.counts.annual+' temporada(s).</p><button class="btn" data-bdf-export-before-delete>Baixar backup completo</button><label>Digite EXCLUIR para confirmar<input id="bdf-delete-confirm" autocomplete="off" placeholder="EXCLUIR"></label><div class="act"><button class="btn" data-bdf-delete-cancel>Cancelar</button><button class="btn bdf-danger" data-bdf-confirm-delete="'+h(id)+'">Excluir do rascunho</button></div><p class="hint">Depois use Salvar e Publicar para aplicar ao site público.</p>',true);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest?.('[data-del],[data-bdf-delete-cancel],[data-bdf-confirm-delete],[data-bdf-export-before-delete]');if(!t)return;
+ e.preventDefault();e.stopImmediatePropagation();if(!canAdmin)return loginForm();
+ if(t.hasAttribute('data-bdf-delete-cancel'))return close();
+ if(t.hasAttribute('data-bdf-export-before-delete')){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));a.href=u;a.download='bdf-backup-antes-exclusao-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return;}
+ if(t.dataset.del)return deleteMCDialog(t.dataset.del);
+ if(el('#bdf-delete-confirm')?.value.trim().toUpperCase()!=='EXCLUIR')return toast('Digite EXCLUIR para confirmar.',1);
+ const p=removalPlan(snapshot(),t.dataset.bdfConfirmDelete);if(p.error)return toast(p.error,1);
+ const issues=core.validateV10(p.copy);if(issues.length)return toast('Exclusão interrompida: '+issues[0],1);
+ data=p.copy.data;CFG=p.copy.cfg;GAL=p.copy.gallery||[];CHAMPS=p.copy.champions2026||[];lg('Excluiu MC: '+p.name);save();close();render();toast('MC excluído do rascunho. Publique para confirmar.');
+},true);
+
 function weeklyEntries(id=published()[0]?.id){return (editionGroups().find(g=>g.editionId===id)?.entries||[]).filter(x=>mc(x.mcId));}
 function weeklyHistory(){const groups=editionGroups().filter(g=>BRACKETS.some(b=>b.id===g.editionId&&b.status==='published')&&weeklyEntries(g.editionId).length);open('<h2>Histórico de destaques</h2>'+groups.map(g=>'<section class="weekly-detail"><strong>'+h(weeklyLabel(g.editionId))+'</strong><p>'+h(weeklyEntries(g.editionId).map(e=>mc(e.mcId).name).join(' · '))+'</p><button class="btn" data-weekly-more="'+h(g.editionId)+'">Ver destaques</button></section>').join('')+(groups.length?'':'<p class="hint">Nenhum destaque registrado.</p>'),true);}
-function highlights(){const id=published()[0]?.id,entries=weeklyEntries(id);if(!entries.length)return editionGroups().some(g=>g.entries?.length)?'<section class="v10-section"><button class="btn" data-weekly-history>Histórico de destaques</button></section>':'';return '<section class="v10-section weekly-hub"><div class="v10-eyebrow">Destaques da roda</div><h2>Destaques da Edição</h2><div class="weekly-grid">'+entries.map((e,i)=>{const m=mc(e.mcId),T=TIERS[tierOf(total(m))],tone=T?.glow||T?.col||'#ff8a1f';return '<button class="weekly-card" data-v10-profile="'+h(m.id)+'" style="--weekly-tone:'+h(tone)+';--weekly-delay:'+(-i*.7)+'s"><span class="weekly-face">'+avatars(m)+'</span><strong>'+h(m.name)+'</strong><small>'+total(m)+' '+(total(m)===1?'título':'títulos')+'</small></button>';}).join('')+'</div>'+(entries.length?'<div class="weekly-actions"><button class="btn weekly-more" data-weekly-more="'+h(id)+'">Ver mais ↗</button><button class="btn" data-weekly-history>Histórico de destaques</button></div>':'<p class="hint">Aguardando seleção do ADM.</p>')+'</section>';}
+function highlights(){const id=published()[0]?.id,entries=weeklyEntries(id);if(!entries.length)return canAdmin&&id?'<section class="v10-section"><button class="btn" data-weekly-admin-jump="'+h(id)+'">+ Configurar destaques da edição</button></section>':editionGroups().some(g=>g.entries?.length)?'<section class="v10-section"><button class="btn" data-weekly-history>Histórico de destaques</button></section>':'';return '<section class="v10-section weekly-hub"><div class="v10-eyebrow">Destaques da roda</div><h2>Destaques da Edição</h2><div class="weekly-grid">'+entries.map((e,i)=>{const m=mc(e.mcId),T=TIERS[tierOf(total(m))],tone=T?.glow||T?.col||'#ff8a1f';return '<button class="weekly-card" data-v10-profile="'+h(m.id)+'" style="--weekly-tone:'+h(tone)+';--weekly-delay:'+(-i*.7)+'s"><span class="weekly-face">'+avatars(m)+'</span><strong>'+h(m.name)+'</strong><small>'+total(m)+' '+(total(m)===1?'título':'títulos')+'</small></button>';}).join('')+'</div>'+(entries.length?'<div class="weekly-actions"><button class="btn weekly-more" data-weekly-more="'+h(id)+'">Ver mais ↗</button><button class="btn" data-weekly-history>Histórico de destaques</button>'+(canAdmin?'<button class="btn" data-weekly-admin-jump="'+h(id)+'">Configurar destaques</button>':'')+'</div>':'<p class="hint">Aguardando seleção do ADM.</p>')+'</section>';}
 function weeklyDetail(id){open('<h2>Destaques da Edição</h2><p class="hint">'+h(weeklyLabel(id))+'</p>'+weeklyEntries(id).map(e=>{const m=mc(e.mcId),vs=(e.videos||[]).filter(core.validVideo);return '<section class="weekly-detail"><div class="weekly-person">'+avatars(m)+'<h3>'+h(m.name)+'</h3></div><p>'+h(e.description||'Motivo do destaque a ser adicionado pelo ADM.')+'</p><div class="v10-videos">'+vs.map(v=>{const y=core.youtubeId(v.url);return '<div class="v10-video">'+(y?'<button class="v10-play" data-v10-play="'+h(y)+'" aria-label="Reproduzir"><img loading="lazy" src="https://img.youtube.com/vi/'+h(y)+'/hqdefault.jpg" alt=""><span>▶</span></button>':'<video src="'+h(v.url)+'" controls playsinline preload="none"></video>')+'<b>'+h(v.title)+'</b></div>';}).join('')+'</div>'+(vs.length?'':'<p class="hint">Vídeos em breve.</p>')+'</section>';}).join(''),true);}
-function weeklyAdmin(){const editions=BRACKETS.filter(b=>b.status==='published'||b.status==='draft');if(!editions.some(b=>b.id===weeklyAdminEdition))weeklyAdminEdition=published()[0]?.id||editions[0]?.id||'';const entries=weeklyEntries(weeklyAdminEdition);return '<label>Edição<select id="weekly-edition"><option value="">Selecione</option>'+editions.map(b=>'<option value="'+h(b.id)+'" '+(b.id===weeklyAdminEdition?'selected':'')+'>'+h(weeklyLabel(b.id))+'</option>').join('')+'</select></label><p class="hint">Escolha até quatro MCs. Adicione o motivo e vários vídeos, um por linha: título | URL. Use links do YouTube ou vídeos já cadastrados no perfil.</p>'+Array.from({length:4},(_,i)=>{const e=entries[i]||{},m=mc(e.mcId);return '<section class="weekly-slot"><h3>Destaque '+(i+1)+'</h3><label>MC<select data-weekly-mc="'+i+'"><option value="">Nenhum</option>'+options(e.mcId||'')+'</select></label><label>Motivo<textarea data-weekly-reason="'+i+'" rows="3" maxlength="1500">'+h(e.description||'')+'</textarea></label><label>Vídeos<textarea data-weekly-videos="'+i+'" rows="4" placeholder="Melhor rima | https://youtu.be/...">'+h((e.videos||[]).map(v=>v.title+' | '+v.url).join('\n'))+'</textarea></label><div data-weekly-available="'+i+'">'+weeklyAvailable(m)+'</div></section>';}).join('')+'<button class="btn on" data-weekly-save>Salvar destaques no rascunho</button>';}
-function weeklyAvailable(m){return (m?.videos||[]).filter(core.validVideo).map(v=>'<button type="button" class="btn" data-weekly-add="'+h(v.url)+'" data-weekly-title="'+h(v.title)+'">+ '+h(v.title)+'</button>').join('');}
-function saveWeekly(){if(!canAdmin)return loginForm();const eid=el('#weekly-edition')?.value;if(!BRACKETS.some(b=>b.id===eid))return toast('Selecione uma edição.',1);const entries=[];for(let i=0;i<4;i++){const id=el('[data-weekly-mc="'+i+'"]').value;if(!id)continue;if(entries.some(x=>x.mcId===id))return toast('Não repita o mesmo MC.',1);const m=mc(id);if(!m)return toast('MC inválido.',1);const description=el('[data-weekly-reason="'+i+'"]').value.trim().slice(0,1500),videos=[];for(const line of el('[data-weekly-videos="'+i+'"]').value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const sep=line.indexOf('|'),url=(sep<0?line:line.slice(sep+1)).trim(),title=(sep<0?'Rima em destaque':line.slice(0,sep).trim()).slice(0,140);const v=(m.videos||[]).find(x=>x.url===url)||{kind:'youtube',title,url};if(!title||!core.validVideo(v))return toast('Vídeo inválido em '+m.name+'.',1);if(!videos.some(x=>x.url===url))videos.push({...v,title});}if(videos.length>20)return toast('Máximo de 20 vídeos por destaque.',1);entries.push({mcId:id,description,videos});}const groups=editionGroups(),idx=groups.findIndex(g=>g.editionId===eid),group={editionId:eid,entries};if(idx>=0)groups[idx]=group;else groups.push(group);if(v10().weeklyEditionId===eid)v10().weeklyHighlights=entries;save();render();toast('Destaques da edição salvos no rascunho.');}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='weekly-edition'){if(!canAdmin)return;weeklyAdminEdition=t.value;admRender();return;}if(t.matches?.('[data-weekly-mc]')){const i=t.dataset.weeklyMc;el('[data-weekly-available="'+i+'"]').innerHTML=weeklyAvailable(mc(t.value));el('[data-weekly-reason="'+i+'"]').value='';el('[data-weekly-videos="'+i+'"]').value='';}});
-document.addEventListener('click',e=>{const t=e.target.closest?.('[data-weekly-more],[data-weekly-history],[data-weekly-save],[data-weekly-add]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(t.hasAttribute('data-weekly-history'))return weeklyHistory();if(t.hasAttribute('data-weekly-more'))return weeklyDetail(t.dataset.weeklyMore);if(!canAdmin)return loginForm();if(t.hasAttribute('data-weekly-save'))return saveWeekly();const a=t.closest('.weekly-slot').querySelector('[data-weekly-videos]'),line=t.dataset.weeklyTitle+' | '+t.dataset.weeklyAdd;if(!a.value.split('\n').includes(line))a.value+=(a.value.trim()?'\n':'')+line;},true);
+function weeklyAvailable(m){return (m?.videos||[]).filter(core.validVideo).map(v=>'<button type="button" class="btn" data-weekly-add-video="'+h(v.url)+'" data-weekly-title="'+h(v.title)+'">+ '+h(v.title)+'</button>').join('');}
+function weeklyRow(e){
+ const m=mc(e.mcId);if(!m)return '';
+ return '<article class="weekly-slot weekly-editor-row" data-weekly-entry="'+h(m.id)+'"><div class="weekly-editor-head">'+avatars(m)+'<div><strong>'+h(m.name)+'</strong><small>'+total(m)+' título(s)</small></div><button type="button" class="btn" data-weekly-move="-1" aria-label="Subir destaque">↑</button><button type="button" class="btn" data-weekly-move="1" aria-label="Descer destaque">↓</button><button type="button" class="btn bdf-danger" data-weekly-remove>Retirar</button></div><details><summary>Motivo e vídeos</summary><label>Motivo<textarea data-weekly-reason rows="3" maxlength="1500">'+h(e.description||'')+'</textarea></label><label>Vídeos (título | URL, um por linha)<textarea data-weekly-videos rows="4" placeholder="Melhor rima | https://youtu.be/...">'+h((e.videos||[]).map(v=>v.title+' | '+v.url).join('\n'))+'</textarea></label><div>'+weeklyAvailable(m)+'</div></details></article>';
+}
+let weeklyDirty=false;
+function weeklyAdmin(){
+ const editions=BRACKETS.filter(b=>b.status==='published'||b.status==='draft');
+ if(!editions.some(b=>b.id===weeklyAdminEdition))weeklyAdminEdition=published()[0]?.id||editions[0]?.id||'';
+ const entries=weeklyEntries(weeklyAdminEdition);
+ return '<label>Edição<select id="weekly-edition"><option value="">Selecione</option>'+editions.map(b=>'<option value="'+h(b.id)+'" '+(b.id===weeklyAdminEdition?'selected':'')+'>'+h(weeklyLabel(b.id))+'</option>').join('')+'</select></label><p class="hint">Adicione ou retire os MCs desta edição. A ordem desta lista será a ordem dos cards compactos na home. As outras edições não são alteradas.</p><div class="weekly-editor-add"><label>Novo destaque<select id="weekly-add-mc"><option value="">Escolher MC</option>'+options('')+'</select></label><button class="btn on" type="button" data-weekly-insert>+ Adicionar destaque</button></div><p class="hint" id="weekly-count">'+entries.length+' destaque(s) selecionado(s)</p><div id="weekly-editor-list">'+entries.map(weeklyRow).join('')+'</div><button class="btn on" type="button" data-weekly-save>Salvar destaques da edição</button><p class="hint">Depois use Salvar e Publicar. Retirar um destaque não exclui o MC.</p>';
+}
+function weeklyRefreshCount(){const rows=els('[data-weekly-entry]'),count=el('#weekly-count');if(count)count.textContent=rows.length+' destaque(s) selecionado(s)';const sel=el('#weekly-add-mc');if(sel){const chosen=new Set(rows.map(r=>r.dataset.weeklyEntry));[...sel.options].forEach(o=>o.disabled=chosen.has(o.value));if(chosen.has(sel.value))sel.value='';}}
+function saveWeekly(){
+ if(!canAdmin)return loginForm();const eid=el('#weekly-edition')?.value;if(!BRACKETS.some(b=>b.id===eid))return toast('Selecione uma edição.',1);
+ const entries=[];
+ for(const row of els('[data-weekly-entry]')){
+  const id=row.dataset.weeklyEntry,m=mc(id);if(!m||entries.some(x=>x.mcId===id))return toast('MC inválido ou repetido.',1);
+  const description=row.querySelector('[data-weekly-reason]').value.trim().slice(0,1500),videos=[],prior=weeklyEntries(eid).find(e=>e.mcId===id)?.videos||[];
+  for(const line of row.querySelector('[data-weekly-videos]').value.split(/\n/).map(x=>x.trim()).filter(Boolean)){
+   const sep=line.indexOf('|'),url=(sep<0?line:line.slice(sep+1)).trim(),title=(sep<0?'Rima em destaque':line.slice(0,sep).trim()).slice(0,140);
+   const v=[...(m.videos||[]),...prior].find(x=>x.url===url)||{kind:'youtube',title,url};
+   if(!title||!core.validVideo(v))return toast('Vídeo inválido em '+m.name+'.',1);
+   if(!videos.some(x=>x.url===url))videos.push({...v,title});
+  }
+  if(videos.length>20)return toast('Máximo de 20 vídeos por destaque.',1);entries.push({mcId:id,description,videos});
+ }
+ const groups=editionGroups(),idx=groups.findIndex(g=>g.editionId===eid),group={editionId:eid,entries};if(idx>=0)groups[idx]=group;else groups.push(group);if(v10().weeklyEditionId===eid)v10().weeklyHighlights=entries;
+ weeklyDirty=false;save();render();toast('Destaques da edição salvos no rascunho.');
+}
+document.addEventListener('input',e=>{if(e.target.closest?.('#weekly-editor-list'))weeklyDirty=true;});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='weekly-edition'&&canAdmin){if(weeklyDirty&&!confirm('Descartar alterações ainda não salvas desta edição?')){t.value=weeklyAdminEdition;return;}weeklyDirty=false;weeklyAdminEdition=t.value;admRender();weeklyRefreshCount();}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest?.('[data-weekly-more],[data-weekly-history],[data-weekly-save],[data-weekly-add-video],[data-weekly-insert],[data-weekly-remove],[data-weekly-move],[data-weekly-admin-jump]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ if(t.hasAttribute('data-weekly-history'))return weeklyHistory();if(t.hasAttribute('data-weekly-more'))return weeklyDetail(t.dataset.weeklyMore);
+ if(!canAdmin)return loginForm();
+ if(t.hasAttribute('data-weekly-admin-jump')){weeklyAdminEdition=t.dataset.weeklyAdminJump;weeklyDirty=false;admTab='v10-destaques';editing=true;el('#adm').classList.add('open');admRender();weeklyRefreshCount();return;}
+ if(t.hasAttribute('data-weekly-save'))return saveWeekly();
+ if(t.hasAttribute('data-weekly-insert')){
+  const id=el('#weekly-add-mc')?.value,list=el('#weekly-editor-list');if(!id||!mc(id)||!list)return toast('Escolha um MC.',1);
+  if(els('[data-weekly-entry]').some(r=>r.dataset.weeklyEntry===id))return toast('Este MC já está em destaque.',1);
+  if(els('[data-weekly-entry]').length>=40)return toast('Limite de 40 destaques por edição.',1);
+  list.insertAdjacentHTML('beforeend',weeklyRow({mcId:id,description:'',videos:[]}));weeklyDirty=true;weeklyRefreshCount();return;
+ }
+ const row=t.closest('[data-weekly-entry]');if(!row)return;
+ if(t.hasAttribute('data-weekly-remove')){row.remove();weeklyDirty=true;weeklyRefreshCount();return;}
+ if(t.dataset.weeklyMove){const sibling=Number(t.dataset.weeklyMove)<0?row.previousElementSibling:row.nextElementSibling;if(sibling){if(Number(t.dataset.weeklyMove)<0)row.parentNode.insertBefore(row,sibling);else row.parentNode.insertBefore(sibling,row);weeklyDirty=true;}return;}
+ const a=row.querySelector('[data-weekly-videos]'),line=t.dataset.weeklyTitle+' | '+t.dataset.weeklyAddVideo;if(!a.value.split('\n').includes(line)){a.value+=(a.value.trim()?'\n':'')+line;weeklyDirty=true;}
+},true);
 function decorateCards(){
  const containers=[el('#list'),el('#top2')];
  for(const root of containers){
@@ -3151,7 +3259,7 @@ form=function(id){
 // Preserve os painéis completos da V9 (inclusive aparência, importação/exportação,
 // música, calendários, níveis e layout). Os recursos novos são abas adicionais.
 const legacyTabs=[['vis','Visão geral'],['mcs','MCs e títulos'],['niv','Níveis'],['ap','Aparência e fontes'],['lay','Layout do ranking'],['mus','Música'],['cal','Calendário'],['mem','Galeria'],['site','Configurações do site'],['log','Histórico'],['dad','Dados, importar/exportar'],['campeoes','Campeões 2026'],['chaves','Chaveamentos']];
-const moreTabs=[['v10-cadastro','Todos os MCs'],['v10-com-titulos','MCs com títulos'],['v10-sem-titulos','MCs sem títulos'],['v10-tags','Tags'],['v10-estados','Estados'],['v10-videos','Vídeos'],['v10-destaques','Destaques'],['v10-duelos','Confrontos diretos'],['v10-anual','Ranking anual']];
+const moreTabs=[['v10-cadastro','Todos os MCs'],['v10-com-titulos','MCs com títulos'],['v10-sem-titulos','MCs sem títulos'],['v10-tags','Tags'],['v10-estados','Estados'],['v10-videos','Vídeos'],['v10-destaques','Destaques da edição'],['v10-duelos','Confrontos diretos'],['v10-anual','Ranking anual']];
 
 function tabs(){
  const p=el('#adm .atabs');if(!p)return;
@@ -3192,7 +3300,7 @@ admRender=function(){
       '<div class="v10-admin-mc-meta"><strong title="'+h(m.name)+'">'+h(m.name)+'</strong><small>'+h(m.city||'Local não informado')+'</small><b class="v10-admin-mc-counter">'+t+' '+(t===1?'título':'títulos')+'</b><span class="v10-admin-share">'+titleShareLabel(m)+' de todos os títulos</span></div>'+
       '<div class="v10-admin-mc-actions"><button class="btn" data-edit="'+h(m.id)+'" aria-label="Editar '+h(m.name)+'">Editar</button>'+
         '<button class="btn" data-q="'+h(m.id)+'" aria-label="Somar um título para '+h(m.name)+'">+1</button>'+
-        '<button class="btn" data-qm="'+h(m.id)+'" aria-label="Retirar um título de '+h(m.name)+'" '+(!t?'disabled':'')+'>−1</button>'+
+        '<button class="btn" data-qm="'+h(m.id)+'" aria-label="Retirar um título de '+h(m.name)+'" '+(!t?'disabled':'')+'>−1</button><button class="btn bdf-danger" data-del="'+h(m.id)+'" aria-label="Excluir '+h(m.name)+'">Excluir</button>'+
       '</div></article>';
   }).join('');
   const bulk=(kind==='mcs'||kind==='v10-cadastro')?'<details class="v10-roster-bulk"><summary>Cadastro em lote</summary><p class="hint">Uma linha por MC: Nome; Cidade; 2023:3, 2024:2</p><textarea id="bulk" class="w" rows="5"></textarea><div class="act"><button class="btn on" data-bulk>Adicionar MCs</button></div></details>':'';
@@ -3208,7 +3316,7 @@ admRender=function(){
  }else if(admTab==='v10-videos'){
   sheet('Vídeos dos MCs','<p class="hint">Cole um link do YouTube ou envie um arquivo MP4/WebM. Para upload, configure o bucket BDF_R2 no Cloudflare.</p><label>MC<select id="v10VidMC">'+options(window._v10MC||data[0]?.id)+'</select></label><label>Título<input id="v10VidTitle" maxlength="140" placeholder="Melhor rima"></label><label>URL do YouTube<input id="v10VidUrl" placeholder="https://youtu.be/..."></label><button class="btn on" data-v10-add-youtube>Adicionar YouTube</button><h3>Enviar vídeo</h3><input id="v10VidFile" type="file" accept="video/mp4,video/webm"><button class="btn" data-v10-upload>Fazer upload</button><progress id="v10Progress" max="100" value="0" hidden></progress><p id="v10UploadStatus" class="hint"></p><div id="v10VidList"></div>');
  }else if(admTab==='v10-destaques'){
-  sheet('Destaques da edição',weeklyAdmin());
+  sheet('Destaques da edição',weeklyAdmin());weeklyRefreshCount();
  }else if(admTab==='v10-duelos'){
   const edit=manualDuels().find(d=>d.id===window._v10EditDuel),rows=manualDuels().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const name=id=>h(mc(id)?.name||'MC excluído');
