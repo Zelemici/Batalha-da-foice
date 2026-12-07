@@ -1,5 +1,6 @@
 import '../../v10-core.js';
 import '../../history-2026.js';
+import {mergeEdition} from '../../edition-sync.js';
 /* Cloudflare Pages Functions — autorização feita NO SERVIDOR. */
 const encoder = new TextEncoder();
 const JSON_HEADERS = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -64,3 +65,5 @@ export function validate(d,{forPublish=false}={}){
 }
 export function publicCopy(d){const o={schemaVersion:2,data:d.data,cfg:d.cfg||{},events:(d.events||[]).filter(x=>(x.status||'published')==='published'),gallery:(d.gallery||[]).filter(x=>(x.status||'published')==='published'),champions2026:d.champions2026||[],brackets:(d.brackets||[]).filter(x=>x.status==='published')};return globalThis.BDFHistory.apply(o);}
 export async function initialPublic(context){const url=new URL('/data.json',context.request.url);const res=await context.env.ASSETS.fetch(new Request(url,{method:'GET'}));if(!res.ok)return null;return publicCopy(await res.json());}
+
+export async function withEditionRelease(context,source){if(!source)return source;const seed=await initialPublic(context);return seed?mergeEdition(source,seed):source;}

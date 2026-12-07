@@ -536,7 +536,12 @@
       "cut": false,
       "titles": {},
       "unknownTitles": 0,
-      "aliases": []
+      "aliases": [
+        "Pequena",
+        "MC Pequena",
+        "MC Pekena"
+      ],
+      "provisionalIdentity": true
     },
     {
       "id": "m-2026-dec-hidra",
@@ -698,7 +703,37 @@
           "videos": []
         }
       ],
-      "weeklyEditionId": "br-2026-semana-peke"
+      "weeklyEditionId": "br-2026-semana-peke",
+      "editionHighlights": [
+        {
+          "editionId": "br-2026-semana-peke",
+          "entries": [
+            {
+              "mcId": "m-2026-dec-pekena",
+              "description": "",
+              "videos": []
+            },
+            {
+              "mcId": "m1793724195971",
+              "description": "",
+              "videos": []
+            },
+            {
+              "mcId": "m1793728651962",
+              "description": "",
+              "videos": []
+            },
+            {
+              "mcId": "m-2026-dec-peke",
+              "description": "",
+              "videos": []
+            }
+          ]
+        }
+      ],
+      "appliedEditionImports": [
+        "br-2026-semana-peke"
+      ]
     }
   },
   "events": [],
@@ -717,7 +752,7 @@
   "brackets": [
     {
       "id": "br-2026-semana-peke",
-      "title": "Edição da semana — Peke campeão",
+      "title": "BDF ??? — Peke campeão",
       "date": "",
       "year": 2026,
       "registeredAt": "2026-12-07",
