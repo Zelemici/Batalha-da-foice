@@ -17,6 +17,12 @@
         matches.push({a,c,third,participants,key,r:round,i:i/2,result:valid?raw:null});
         next.push(valid?raw.winner:'');
       }
+      if(round===0&&b.playIn){
+        const p=b.playIn,people=p.players||[],a=people[0],c=people[1],third=people[2],w=people.includes(p.winner)?p.winner:'',i=p.slot,q=next[i]||'',v=w&&q&&[w,q].includes(p.preWinner)?p.preWinner:'';
+        matches.push({a,c,third,participants:people,key:'double-three',r:0,i:matches.length,extra:'double',result:w?{winner:w,score:p.score||'',...(p.points?{points:p.points}:{scoreUnknown:true})}:null});
+        matches.push({a:w,c:q,third:'',participants:[w,q].filter(Boolean),key:'pre-phase',r:0,i:matches.length,extra:'pre',result:v?{winner:v,score:p.preScore}:null});
+        if(Number.isInteger(i)&&i>=0&&i<next.length)next[i]=v;
+      }
       rounds.push(matches);active=next;
     }
     return rounds;
@@ -103,7 +109,7 @@
     // Edições antigas sem essa marca não são importadas retroativamente.
     const byId=new Map(mcList.map(m=>[m.id,m]));
     const byName=new Map(mcList.map(m=>[m.name,m]));
-    const included=brackets.filter(b=>b.status==='published'&&b.countAnnual===true&&String(b.date||'').startsWith(String(year)));
+    const included=brackets.filter(b=>b.status==='published'&&b.countAnnual===true&&String(b.date||b.year||'').startsWith(String(year)));
     const participants=new Set();
     for(const b of included){
       for(const match of bracketRounds(b).flat()){
@@ -254,11 +260,18 @@
         if(key.startsWith('0-'))slots.add(mc);
       }
       if((b.players||[]).some(n=>slots.has(n)))issues.push('MC repetido na primeira fase');
+      if(b.playIn){
+        const p=b.playIn,ps=p.players;
+        if(!Array.isArray(ps)||ps.length!==3||new Set(ps).size!==3||ps.some(n=>!names.has(n)||(b.players||[]).includes(n))||!Number.isInteger(p.slot)||p.slot<0||p.slot>=b.players.length/2||!ps.includes(p.winner)||!['2×0','2×1','W.O.'].includes(p.preScore)||(!p.points&&p.score))issues.push('Double Three / pré-fase inválidos');
+        const q=b.results?.['0-'+p.slot]?.winner;
+        if(!q||![p.winner,q].includes(p.preWinner))issues.push('Vencedor da pré-fase inválido');
+        if(p.points&&(!Array.isArray(p.points)||p.points.length!==3||p.points.some(n=>!Number.isInteger(n)||n<0||n>99)||p.points[ps.indexOf(p.winner)]!==Math.max(...p.points)))issues.push('Placar do Double Three inválido');
+      }
       for(const match of bracketRounds(b).flat()){
         if(match.third&&(!match.a||!match.c||new Set(match.participants).size!==3))issues.push('Double Three com participantes inválidos');
         const pts=match.result?.points;
         if(pts&&(!Array.isArray(pts)||pts.length!==match.participants.length||pts.some(x=>!Number.isInteger(x)||x<0||x>99)))issues.push('Placar individual inválido');
-        if(match.third&&match.result&&(!pts||pts.length!==3))issues.push('Double Three exige três placares');
+        if(match.third&&match.result&&(!pts||pts.length!==3)&&!(match.extra==='double'&&match.result.scoreUnknown===true&&!match.result.score))issues.push('Double Three exige três placares');
       }
     }
     const duels=d?.cfg?.v10?.manualDuels||[];

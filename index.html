@@ -1413,6 +1413,7 @@ body.lab031-site.lab031-zero-active .fbar,body.lab031-site.lab031-zero-active .f
 @media(max-width:650px){body.lab031-site #lab031-rank-switch{padding:13px}body.lab031-site .lab031-rank-tabs{width:100%}body.lab031-site .lab031-rank-tabs button{flex:1 1 110px;justify-content:center;white-space:normal;padding:9px;font-size:11px}}
 
 </style>
+<style id="weekly-css">.weekly-hub{overflow:visible}.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px 4px 24px}.weekly-card{display:flex;flex-direction:column;align-items:center;min-width:0;padding:9px 5px;border:1px solid var(--weekly-tone);border-radius:12px;background:linear-gradient(155deg,color-mix(in srgb,var(--weekly-tone) 18%,#141414),#090909 75%);color:#fff;cursor:pointer;font:inherit;box-shadow:0 0 16px color-mix(in srgb,var(--weekly-tone) 65%,transparent);animation:weekly-float 3.6s ease-in-out infinite;animation-delay:var(--weekly-delay);gap:5px}.weekly-card:hover,.weekly-card:focus-visible{animation-play-state:paused;box-shadow:0 0 25px var(--weekly-tone)}.weekly-face{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#171717}.weekly-face img,.weekly-face .v10-avatar{width:100%;height:100%;object-fit:cover;border-radius:0}.weekly-card strong{font-size:clamp(11px,2.6vw,17px);overflow-wrap:anywhere}.weekly-card small{font-size:10px;color:#ccc}.weekly-more{display:block;margin:0 auto}.weekly-person,.weekly-champion{display:flex;align-items:center;gap:12px}.weekly-person img,.weekly-person .v10-avatar,.weekly-champion img,.weekly-champion .v10-avatar{width:64px;height:64px;border-radius:8px;object-fit:cover}.weekly-champion{padding:12px;margin:10px 0;border:1px solid var(--acc);border-radius:10px;background:#16110c}.weekly-champion strong,.weekly-champion small{display:block}.weekly-champion strong{font-family:var(--ft),sans-serif;font-size:30px}.weekly-detail,.weekly-slot{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.weekly-detail p{white-space:pre-wrap}.weekly-slot label{display:block;margin:8px 0}.weekly-slot textarea{width:100%;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.weekly-board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:13px;min-width:820px;align-items:center;padding:10px}.weekly-stage{display:grid;gap:8px;align-content:center}.weekly-stage h4{text-align:center;color:var(--acc);font-size:12px;text-transform:uppercase}.weekly-qualifiers{display:grid;gap:10px}.weekly-arrow{text-align:center;color:var(--acc);font-size:24px}.weekly-bracket .v10-br-scroll{overflow-x:auto}.weekly-bracket{max-width:100%}@keyframes weekly-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@media(max-width:420px){.weekly-grid{gap:7px;padding-inline:2px}.weekly-card{padding:6px 3px}.weekly-card small{font-size:9px}}@media(prefers-reduced-motion:reduce){.weekly-card{animation:none}}</style>
 </head>
 <body>
 <div id="pvbar" class="abar" hidden style="top:36px;background:#7c3aed;color:#fff"></div>
@@ -1475,6 +1476,12 @@ body.lab031-site.lab031-zero-active .fbar,body.lab031-site.lab031-zero-active .f
         const valid=Boolean(a&&c&&raw?.winner&&participants.includes(raw.winner));
         matches.push({a,c,third,participants,key,r:round,i:i/2,result:valid?raw:null});
         next.push(valid?raw.winner:'');
+      }
+      if(round===0&&b.playIn){
+        const p=b.playIn,people=p.players||[],a=people[0],c=people[1],third=people[2],w=people.includes(p.winner)?p.winner:'',i=p.slot,q=next[i]||'',v=w&&q&&[w,q].includes(p.preWinner)?p.preWinner:'';
+        matches.push({a,c,third,participants:people,key:'double-three',r:0,i:matches.length,extra:'double',result:w?{winner:w,score:p.score||'',...(p.points?{points:p.points}:{scoreUnknown:true})}:null});
+        matches.push({a:w,c:q,third:'',participants:[w,q].filter(Boolean),key:'pre-phase',r:0,i:matches.length,extra:'pre',result:v?{winner:v,score:p.preScore}:null});
+        if(Number.isInteger(i)&&i>=0&&i<next.length)next[i]=v;
       }
       rounds.push(matches);active=next;
     }
@@ -1562,7 +1569,7 @@ body.lab031-site.lab031-zero-active .fbar,body.lab031-site.lab031-zero-active .f
     // Edições antigas sem essa marca não são importadas retroativamente.
     const byId=new Map(mcList.map(m=>[m.id,m]));
     const byName=new Map(mcList.map(m=>[m.name,m]));
-    const included=brackets.filter(b=>b.status==='published'&&b.countAnnual===true&&String(b.date||'').startsWith(String(year)));
+    const included=brackets.filter(b=>b.status==='published'&&b.countAnnual===true&&String(b.date||b.year||'').startsWith(String(year)));
     const participants=new Set();
     for(const b of included){
       for(const match of bracketRounds(b).flat()){
@@ -1713,11 +1720,18 @@ body.lab031-site.lab031-zero-active .fbar,body.lab031-site.lab031-zero-active .f
         if(key.startsWith('0-'))slots.add(mc);
       }
       if((b.players||[]).some(n=>slots.has(n)))issues.push('MC repetido na primeira fase');
+      if(b.playIn){
+        const p=b.playIn,ps=p.players;
+        if(!Array.isArray(ps)||ps.length!==3||new Set(ps).size!==3||ps.some(n=>!names.has(n)||(b.players||[]).includes(n))||!Number.isInteger(p.slot)||p.slot<0||p.slot>=b.players.length/2||!ps.includes(p.winner)||!['2×0','2×1','W.O.'].includes(p.preScore)||(!p.points&&p.score))issues.push('Double Three / pré-fase inválidos');
+        const q=b.results?.['0-'+p.slot]?.winner;
+        if(!q||![p.winner,q].includes(p.preWinner))issues.push('Vencedor da pré-fase inválido');
+        if(p.points&&(!Array.isArray(p.points)||p.points.length!==3||p.points.some(n=>!Number.isInteger(n)||n<0||n>99)||p.points[ps.indexOf(p.winner)]!==Math.max(...p.points)))issues.push('Placar do Double Three inválido');
+      }
       for(const match of bracketRounds(b).flat()){
         if(match.third&&(!match.a||!match.c||new Set(match.participants).size!==3))issues.push('Double Three com participantes inválidos');
         const pts=match.result?.points;
         if(pts&&(!Array.isArray(pts)||pts.length!==match.participants.length||pts.some(x=>!Number.isInteger(x)||x<0||x>99)))issues.push('Placar individual inválido');
-        if(match.third&&match.result&&(!pts||pts.length!==3))issues.push('Double Three exige três placares');
+        if(match.third&&match.result&&(!pts||pts.length!==3)&&!(match.extra==='double'&&match.result.scoreUnknown===true&&!match.result.score))issues.push('Double Three exige três placares');
       }
     }
     const duels=d?.cfg?.v10?.manualDuels||[];
@@ -2640,13 +2654,14 @@ function renderChampionsV6(){
 function bdfPreviewHtml(entry){
  const b=entry.bracket;if(!b){return `<div class="bdf-pop-head">${esc(entry.name)}<span>2026</span></div><p class="bdf-pop-stat">Edição ainda não vinculada. Cadastre o número da BDF e o chaveamento em <b>Admin → Chaveamentos</b>.</p><button class="bdf-pop-btn" data-bdf-profile="${esc(entry.mc?.id||'')}">Ver perfil do MC</button>`}
  const info=bdfRoundSummary(b),matches=info.matches.slice(0,3),more=info.matches.length-3;
- return `<div class="bdf-pop-head">${esc(bdfEditionLabel(b))}<span>${esc(b.players.length+' MCs')}</span></div><div class="bdf-pop-stat">Campeão:<b>${esc(info.winner||'A definir')}</b></div><div class="bdf-pop-stat">Vice:<b>${esc(info.vice||'A definir')}</b></div><div class="bdf-pop-stat">Confrontos:<b>${info.matches.length} / ${b.players.length-1}</b></div><div class="bdf-pop-label">Batalhas ${info.matches.length?'registradas':'pendentes'}</div>${matches.map(x=>`<div class="bdf-pop-match"><span class="${x.result.winner===x.a?'bdf-win':''}">${esc(x.a)}</span><strong>${esc(x.result.score)}</strong><span class="${x.result.winner===x.c?'bdf-win':''}">${esc(x.c)}</span></div>`).join('')}${more>0?`<small>+${more} confronto(s) registrado(s)</small>`:''}${!matches.length?'<small>Os placares ainda não foram cadastrados.</small>':''}<button class="bdf-pop-btn" data-bdf-full="${esc(b.id)}">Ver chaveamento completo</button>`;
+ return `<div class="bdf-pop-head">${esc(bdfEditionLabel(b))}<span>${esc((b.players.length+(b.playIn?.players?.length||0))+' MCs')}</span></div><div class="bdf-pop-stat">Campeão:<b>${esc(info.winner||'A definir')}</b></div><div class="bdf-pop-stat">Vice:<b>${esc(info.vice||'A definir')}</b></div><div class="bdf-pop-stat">Confrontos:<b>${info.matches.length} / ${b.players.length-1+(b.playIn?2:0)}</b></div><div class="bdf-pop-label">Batalhas ${info.matches.length?'registradas':'pendentes'}</div>${matches.map(x=>`<div class="bdf-pop-match"><span class="${x.result.winner===x.a?'bdf-win':''}">${esc(x.a)}</span><strong>${esc(x.result.score)}</strong><span class="${x.result.winner===x.c?'bdf-win':''}">${esc(x.c)}</span></div>`).join('')}${more>0?`<small>+${more} confronto(s) registrado(s)</small>`:''}${!matches.length?'<small>Os placares ainda não foram cadastrados.</small>':''}<button class="bdf-pop-btn" data-bdf-full="${esc(b.id)}">Ver chaveamento completo</button>`;
 }
 function bdfPopup(){let p=document.getElementById('bdfEditionPeek');if(!p){p=document.createElement('div');p.id='bdfEditionPeek';p.className='bdf-pop';p.hidden=true;document.body.appendChild(p);p.addEventListener('mouseenter',()=>clearTimeout(bdfPeekTimer));p.addEventListener('mouseleave',()=>bdfClosePeek())}return p}
 function bdfShowPeek(id,anchor){const item=(window._bdfEntries||[]).find(x=>x.id===id);if(!item||!anchor)return;clearTimeout(bdfPeekTimer);let p=bdfPopup();p.innerHTML=bdfPreviewHtml(item);p.hidden=false;bdfOpenedEntry=id;document.querySelectorAll('[data-bdf-peek]').forEach(x=>x.setAttribute('aria-expanded',String(x.dataset.bdfPeek===id)));const rc=anchor.getBoundingClientRect(),w=p.getBoundingClientRect().width,h=p.getBoundingClientRect().height;let left=Math.max(10,Math.min(window.innerWidth-w-10,rc.left+(rc.width-w)/2)),top=rc.bottom+9;if(top+h>window.innerHeight-8)top=Math.max(8,rc.top-h-9);p.style.left=left+'px';p.style.top=top+'px';}
 function bdfClosePeek(){clearTimeout(bdfPeekTimer);const p=document.getElementById('bdfEditionPeek');if(p)p.hidden=true;bdfOpenedEntry='';document.querySelectorAll('[data-bdf-peek]').forEach(x=>x.setAttribute('aria-expanded','false'))}
 function bdfMatchHtml(m){const winner=m.result?.winner,score=m.result?.score||'—';return `<div class="bdf-game"><div class="bdf-player ${winner===m.a?'won':winner?'lost':''}"><span>${esc(m.a||'A definir')}</span><span class="bdf-score">${winner===m.a?'★':''}</span></div><div class="bdf-player ${winner===m.c?'won':winner?'lost':''}"><span>${esc(m.c||'A definir')}</span><span class="bdf-score">${winner===m.c?'★':''}</span></div><div class="bdf-score" style="text-align:center;padding:5px;border-top:1px solid #30251a">${esc(score)}</div></div>`}
 function bdfFullBracket(b,demo=false){
+ if(b.playIn)return '<div class="bdf-fullscreen">'+v6BracketHtml(b)+'</div>';
  const rounds=v6BracketRounds(b),info=bdfRoundSummary(b),n=b.players.length,last=rounds.length-1,labels=n===4?['SEMIFINAL','FINAL']:n===8?['QUARTAS','SEMIFINAL','FINAL']:['1ª FASE','2ª FASE','SEMIFINAL','FINAL'];
  const stage=(r,side)=>{const mid=rounds[r].length/2,ms=side==='left'?rounds[r].slice(0,mid):rounds[r].slice(mid);return `<section class="bdf-stage"><h3>${labels[r]}</h3>${ms.map(bdfMatchHtml).join('')}</section>`};
  const cols=[];for(let r=0;r<last;r++)cols.push(stage(r,'left'));cols.push(`<section class="bdf-stage center"><h3>FINAL</h3>${bdfMatchHtml(rounds[last][0])}</section>`);for(let r=last-1;r>=0;r--)cols.push(stage(r,'right'));
@@ -2826,7 +2841,7 @@ const year=()=>Number(v10().year||new Date().getFullYear());
 const season=y=>{const key=String(y),s=v10().seasons[key]||(v10().seasons[key]={participants:[],rules:{...core.defaults},adjustments:{}});s.participants||=[];s.rules||={...core.defaults};s.adjustments||={};return s;};
 const options=(id)=>data.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(m=>'<option value="'+h(m.id)+'" '+(m.id===id?'selected':'')+'>'+h(m.name)+'</option>').join('');
 const avatars=m=>m?.photo?'<img src="'+h(m.photo)+'" alt="Foto de '+h(m.name)+'" loading="lazy">':'<span class="v10-avatar">'+h(m?.name?.slice(0,1)||'?')+'</span>';
-const published=()=>BRACKETS.filter(b=>b.status==='published').slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+const published=()=>BRACKETS.filter(b=>b.status==='published').slice().sort((a,b)=>String(b.date||b.registeredAt||'').localeCompare(String(a.date||a.registeredAt||'')));
 const manualDuels=()=>Array.isArray(v10().manualDuels)?v10().manualDuels:(v10().manualDuels=[]);
 const career=m=>core.mcCareer(m,data,BRACKETS,manualDuels());
 const titleShareLabel=m=>core.titleShare(m,data).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
@@ -2866,12 +2881,15 @@ function annual(){
  const table=standings(),years=[...new Set([year(),...Object.keys(v10().seasons).map(Number)])].sort((a,b)=>b-a);
  return '<section class="v10-section"><div class="v10-eyebrow">Pontos acumulados na temporada</div><h2>Ranking Anual · TOP 16</h2><p>Os pontos vêm das campanhas em edições publicadas, mais bônus por 2 × 0 e ajustes justificados pelo administrador.</p><label class="v10-year">Temporada <select data-v10-year>'+years.map(y=>'<option value="'+y+'" '+(y===year()?'selected':'')+'>'+y+'</option>').join('')+'</select></label><div class="v10-table"><table><thead><tr><th>#</th><th>MC</th><th>Fase</th><th>2 × 0</th><th>Ajuste</th><th>Pontos</th></tr></thead><tbody>'+table.map((r,i)=>'<tr><td>'+(i+1)+'º</td><td><button class="v10-name" data-v10-profile="'+h(r.id)+'">'+avatars(mc(r.id))+h(mc(r.id)?.name||'MC')+'</button></td><td>'+r.stage+'</td><td>+'+r.bonus+'</td><td>'+r.manual+'</td><td><strong>'+r.points+'</strong></td></tr>').join('')+(table.length?'':'<tr><td colspan="6">Nenhum participante selecionado nesta temporada.</td></tr>')+'</tbody></table></div><p class="hint">Desempate: pontos, vitórias registradas e nome. Não há cálculo retroativo de batalhas não cadastradas.</p></section>';
 }
-function highlights(){
- const b=published()[0],w=b&&core.bracketRounds(b).at(-1)?.[0]?.result?.winner;
- const fm=mc(v10().featuredMC)||data.find(m=>(m.videos||[]).some(core.validVideo));
- const fv=fm&&((fm.videos||[]).find(v=>v.url===v10().featuredVideoUrl&&core.validVideo(v))||(fm.videos||[]).find(core.validVideo));
- return '<section class="v10-section"><div class="v10-eyebrow">Destaques da roda</div><h2>Destaques da semana</h2><div class="v10-highlight"><div><small>Último campeão</small><strong>'+h(w||'Ainda não informado')+'</strong></div><div><small>Batalha mais recente</small><strong>'+h(b?.title||'Aguardando cadastro')+'</strong></div><div><small>Rima em destaque</small><strong>'+h(fv?.title||'Aguardando seleção')+'</strong>'+(fm&&fv?'<button class="btn" data-v10-profile="'+h(fm.id)+'">Ver vídeo</button>':'')+'</div></div></section>';
-}
+
+function weeklyEntries(){return (v10().weeklyHighlights||[]).filter(x=>mc(x.mcId));}
+function highlights(){const entries=weeklyEntries();return '<section class="v10-section weekly-hub"><div class="v10-eyebrow">Destaques da roda</div><h2>Destaques da Semana</h2><div class="weekly-grid">'+entries.map((e,i)=>{const m=mc(e.mcId),T=TIERS[tierOf(total(m))],tone=T?.glow||T?.col||'#ff8a1f';return '<button class="weekly-card" data-v10-profile="'+h(m.id)+'" style="--weekly-tone:'+h(tone)+';--weekly-delay:'+(-i*.7)+'s"><span class="weekly-face">'+avatars(m)+'</span><strong>'+h(m.name)+'</strong><small>'+total(m)+' '+(total(m)===1?'título':'títulos')+'</small></button>';}).join('')+'</div>'+(entries.length?'<button class="btn weekly-more" data-weekly-more>Ver mais ↗</button>':'<p class="hint">Aguardando seleção do ADM.</p>')+'</section>';}
+function weeklyDetail(){open('<h2>Destaques da Semana</h2>'+weeklyEntries().map(e=>{const m=mc(e.mcId),vs=(e.videos||[]).filter(core.validVideo);return '<section class="weekly-detail"><div class="weekly-person">'+avatars(m)+'<h3>'+h(m.name)+'</h3></div><p>'+h(e.description||'Motivo do destaque a ser adicionado pelo ADM.')+'</p><div class="v10-videos">'+vs.map(v=>{const y=core.youtubeId(v.url);return '<div class="v10-video">'+(y?'<button class="v10-play" data-v10-play="'+h(y)+'" aria-label="Reproduzir"><img loading="lazy" src="https://img.youtube.com/vi/'+h(y)+'/hqdefault.jpg" alt=""><span>▶</span></button>':'<video src="'+h(v.url)+'" controls playsinline preload="none"></video>')+'<b>'+h(v.title)+'</b></div>';}).join('')+'</div>'+(vs.length?'':'<p class="hint">Vídeos em breve.</p>')+'</section>';}).join(''),true);}
+function weeklyAdmin(){const entries=weeklyEntries();return '<p class="hint">Escolha até quatro MCs. Adicione o motivo e vários vídeos, um por linha: título | URL. Use links do YouTube ou vídeos já cadastrados no perfil.</p>'+Array.from({length:4},(_,i)=>{const e=entries[i]||{},m=mc(e.mcId);return '<section class="weekly-slot"><h3>Destaque '+(i+1)+'</h3><label>MC<select data-weekly-mc="'+i+'"><option value="">Nenhum</option>'+options(e.mcId||'')+'</select></label><label>Motivo<textarea data-weekly-reason="'+i+'" rows="3" maxlength="1500">'+h(e.description||'')+'</textarea></label><label>Vídeos<textarea data-weekly-videos="'+i+'" rows="4" placeholder="Melhor rima | https://youtu.be/...">'+h((e.videos||[]).map(v=>v.title+' | '+v.url).join('\n'))+'</textarea></label><div data-weekly-available="'+i+'">'+weeklyAvailable(m)+'</div></section>';}).join('')+'<button class="btn on" data-weekly-save>Salvar destaques no rascunho</button>';}
+function weeklyAvailable(m){return (m?.videos||[]).filter(core.validVideo).map(v=>'<button type="button" class="btn" data-weekly-add="'+h(v.url)+'" data-weekly-title="'+h(v.title)+'">+ '+h(v.title)+'</button>').join('');}
+function saveWeekly(){if(!canAdmin)return loginForm();const entries=[];for(let i=0;i<4;i++){const id=el('[data-weekly-mc="'+i+'"]').value;if(!id)continue;if(entries.some(x=>x.mcId===id))return toast('Não repita o mesmo MC.',1);const m=mc(id);if(!m)return toast('MC inválido.',1);const description=el('[data-weekly-reason="'+i+'"]').value.trim().slice(0,1500),videos=[];for(const line of el('[data-weekly-videos="'+i+'"]').value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const sep=line.indexOf('|'),url=(sep<0?line:line.slice(sep+1)).trim(),title=(sep<0?'Rima em destaque':line.slice(0,sep).trim()).slice(0,140);const v=(m.videos||[]).find(x=>x.url===url)||{kind:'youtube',title,url};if(!title||!core.validVideo(v))return toast('Vídeo inválido em '+m.name+'.',1);if(!videos.some(x=>x.url===url))videos.push({...v,title});}if(videos.length>20)return toast('Máximo de 20 vídeos por destaque.',1);entries.push({mcId:id,description,videos});}v10().weeklyHighlights=entries;v10().weeklyEditionId=published()[0]?.id||'';save();render();toast('Destaques salvos no rascunho.');}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches?.('[data-weekly-mc]')){const i=t.dataset.weeklyMc;el('[data-weekly-available="'+i+'"]').innerHTML=weeklyAvailable(mc(t.value));el('[data-weekly-reason="'+i+'"]').value='';el('[data-weekly-videos="'+i+'"]').value='';}});
+document.addEventListener('click',e=>{const t=e.target.closest?.('[data-weekly-more],[data-weekly-save],[data-weekly-add]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(t.hasAttribute('data-weekly-more'))return weeklyDetail();if(!canAdmin)return loginForm();if(t.hasAttribute('data-weekly-save'))return saveWeekly();const a=t.closest('.weekly-slot').querySelector('[data-weekly-videos]'),line=t.dataset.weeklyTitle+' | '+t.dataset.weeklyAdd;if(!a.value.split('\n').includes(line))a.value+=(a.value.trim()?'\n':'')+line;},true);
 function decorateCards(){
  const containers=[el('#list'),el('#top2')];
  for(const root of containers){
@@ -2948,7 +2966,16 @@ function v10MatchHtml(match){
  const people=match.third?[match.a,match.c,match.third]:[match.a,match.c];
  return '<div class="v10-br-match">'+people.map((name,i)=>'<div class="v10-br-player '+(winner===name&&name?'v10-br-win':'')+'"><span>'+h(name||'A definir')+'</span><strong>'+(match.result?.points?.[i]??(winner===name?'★':''))+'</strong></div>').join('')+'<div class="v10-br-score">'+h(match.result?.score||'Placar pendente')+'</div></div>';
 }
+
+ function playInHtml(b){
+  const rr=core.bracketRounds(b),f=rr[0].filter(m=>!m.extra),e=rr[0].filter(m=>m.extra),final=rr.at(-1)[0],w=final.result?.winner,v=final.participants.find(x=>x!==w);
+  const match=m=>{const score=m.result?.score||'',nums=score.split('×').map(Number),valid=nums.length===2&&nums.every(Number.isFinite);return '<div class="v10-br-match">'+m.participants.map((name,i)=>'<div class="v10-br-player '+(name===m.result?.winner?'v10-br-win':'')+'"><span>'+h(name)+'</span><strong>'+h(m.third?(m.result?.points?.[i]??(name===m.result?.winner?'★':'—')):valid?(name===m.result?.winner?nums[0]:nums[1]):(name===m.result?.winner?'★':'—'))+'</strong></div>').join('')+'<div class="v10-br-score">'+h(m.third&&!score?'Pontos não informados':score||'Pendente')+'</div></div>';};
+  const stage=(label,ms)=>'<section class="weekly-stage"><h4>'+label+'</h4>'+ms.map(match).join('')+'</section>';
+  const board='<div class="weekly-board">'+stage('1ª fase',(b.playIn.firstOrder||f.map((_,i)=>i)).map(i=>f[i]).filter(Boolean))+'<div class="weekly-qualifiers">'+stage('Double Three',e.filter(m=>m.extra==='double'))+'<b class="weekly-arrow">↓</b>'+stage('Pré-fase da 2ª etapa',e.filter(m=>m.extra==='pre'))+'</div>'+stage('Quartas de final',rr[1])+stage('Semifinal',rr[2])+stage('Final',rr[3])+'</div>';
+  return '<article class="v6-bracket v10-bracket weekly-bracket"><div class="v6-bracket-header"><div><h3>'+h(b.title)+'</h3><p class="hint">'+h(b.date||'2026 · data a confirmar')+' · '+(b.players.length+b.playIn.players.length)+' MCs · '+rr.flat().length+' confrontos</p></div>'+(canAdmin?'<button class="btn" data-v6-editbr="'+h(b.id)+'">Editar edição</button>':'')+'</div><div class="weekly-champion">'+avatars(byName(w))+'<div><small>CAMPEÃO DA EDIÇÃO</small><strong>'+h(w)+'</strong><small>Vice: '+h(v)+'</small></div></div><div class="v10-br-scroll" tabindex="0" aria-label="Chaveamento completo">'+board+'</div><p class="hint">Double Three: '+h(b.playIn.winner)+' avançou para a pré-fase. '+(b.playIn.points?'':'Os pontos individuais não foram informados.')+'</p></article>';
+ }
 v6BracketHtml=function(b){
+ if(b.playIn)return playInHtml(b);
  const rounds=core.bracketRounds(b);
  const labels=rounds.map((_,i)=>i===rounds.length-1?'Final':i===rounds.length-2?'Semifinal':i===0?'Primeira fase':'Segunda fase');
  const win=rounds.at(-1)?.[0]?.result?.winner;
@@ -3060,7 +3087,7 @@ admRender=function(){
  }else if(admTab==='v10-videos'){
   sheet('Vídeos dos MCs','<p class="hint">Cole um link do YouTube ou envie um arquivo MP4/WebM. Para upload, configure o bucket BDF_R2 no Cloudflare.</p><label>MC<select id="v10VidMC">'+options(window._v10MC||data[0]?.id)+'</select></label><label>Título<input id="v10VidTitle" maxlength="140" placeholder="Melhor rima"></label><label>URL do YouTube<input id="v10VidUrl" placeholder="https://youtu.be/..."></label><button class="btn on" data-v10-add-youtube>Adicionar YouTube</button><h3>Enviar vídeo</h3><input id="v10VidFile" type="file" accept="video/mp4,video/webm"><button class="btn" data-v10-upload>Fazer upload</button><progress id="v10Progress" max="100" value="0" hidden></progress><p id="v10UploadStatus" class="hint"></p><div id="v10VidList"></div>');
  }else if(admTab==='v10-destaques'){
-  sheet('Destaques da semana','<p class="hint">Escolha o MC e a rima em destaque na página inicial. O último campeão e a última edição vêm dos chaveamentos publicados.</p><label>MC em destaque<select id="v10FeaturedMC">'+options(v10().featuredMC||data[0]?.id)+'</select></label><label>Vídeo<select id="v10FeaturedVideo"></select></label><button class="btn on" data-v10-featured>Salvar destaque</button>');
+  sheet('Destaques da semana',weeklyAdmin());
  }else if(admTab==='v10-duelos'){
   const edit=manualDuels().find(d=>d.id===window._v10EditDuel),rows=manualDuels().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const name=id=>h(mc(id)?.name||'MC excluído');
@@ -3090,12 +3117,16 @@ admRender=function(){
  if(admTab==='v10-tags')fillTags();
  if(admTab==='v10-estados')fillRep();
  if(admTab==='v10-videos')videoList(el('#v10VidMC')?.value);
- if(admTab==='v10-destaques')fillFeatured();
+ // Destaques da semana: editor múltiplo.
 };
 function fillTags(){const m=mc(el('#v10TagMC')?.value);if(el('#v10Tags'))el('#v10Tags').value=(m?.tags||[]).join(', ');}
 function fillRep(){const m=mc(el('#v10RepMC')?.value);if(el('#v10RepType'))el('#v10RepType').value=m?.rep||'';if(el('#v10RepLoc'))el('#v10RepLoc').value=m?.repLoc||'';}
 let bracketDraft=null;
+
+ function specialEdit(b){const rr=core.bracketRounds(b);open('<h2>Editar edição com Double Three</h2><p class="hint">Edite a data, o número e os placares, preservando os vencedores e o título já vinculados.</p><label>Nome<input id="weekly-br-title" value="'+h(b.title)+'"></label><label>Data<input id="weekly-br-date" type="date" value="'+h(b.date||'')+'"></label><label>Número<input id="weekly-br-number" type="number" min="1" value="'+h(b.editionNumber||'')+'"></label><label><input id="weekly-br-annual" type="checkbox" '+(b.countAnnual?'checked':'')+'> Contar no ranking anual</label>'+rr.flat().map(m=>'<div class="weekly-slot"><strong>'+h(m.participants.join(' × '))+'</strong><p class="hint">Vencedor: '+h(m.result?.winner)+'</p>'+(m.extra==='double'?'<label>Pontos individuais (na ordem acima)<input id="weekly-br-points" value="'+h(b.playIn.points?.join(',')||'')+'" placeholder="Não informados"></label>':'<select data-weekly-br-score="'+h(m.key)+'">'+['2×0','2×1','W.O.'].map(x=>'<option '+(m.result?.score===x?'selected':'')+'>'+x+'</option>').join('')+'</select>')+'</div>').join('')+'<button class="btn on" data-weekly-br-save="'+h(b.id)+'">Salvar edição</button>',true);}
+ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-weekly-br-save]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(!canAdmin)return loginForm();const b=BRACKETS.find(x=>x.id===t.dataset.weeklyBrSave);if(!b?.playIn)return;const next=structuredClone(b),title=el('#weekly-br-title').value.trim(),date=el('#weekly-br-date').value,num=Number(el('#weekly-br-number').value),raw=el('#weekly-br-points').value.trim();if(!title||date&&date.slice(0,4)!==String(b.titleLink.year))return toast('Informe nome e ano compatível com o título.',1);next.title=title;next.date=date;next.countAnnual=el('#weekly-br-annual').checked;if(num>0)next.editionNumber=num;else delete next.editionNumber;if(raw){const parts=raw.split(',').map(x=>x.trim()),pts=parts.map(Number);if(parts.length!==3||parts.some(x=>!x)||pts.some(x=>!Number.isInteger(x)||x<0||x>99)||pts[next.playIn.players.indexOf(next.playIn.winner)]!==Math.max(...pts))return toast('Informe três pontos válidos, com o vencedor tendo a maior pontuação.',1);next.playIn.points=pts;next.playIn.score=pts.join(' × ');}else{delete next.playIn.points;next.playIn.score='';}els('[data-weekly-br-score]').forEach(x=>{const k=x.dataset.weeklyBrScore;if(k==='pre-phase')next.playIn.preScore=x.value;else next.results[k].score=x.value;});const issues=core.validateV10({data,brackets:[next],cfg:{}});if(issues.length)return toast(issues[0],1);BRACKETS[BRACKETS.indexOf(b)]=next;save();close();render();toast('Edição salva no rascunho.');},true);
 function bracketEdit(id,refresh=false){
+ const special=BRACKETS.find(x=>x.id===id&&x.playIn);if(special){if(!canAdmin)return loginForm();return specialEdit(special);}
  if(!canAdmin)return loginForm();
  let b=BRACKETS.find(x=>x.id===id);
  if(!b){b={id:'br-'+Date.now(),title:'Nova edição',date:new Date().toISOString().slice(0,10),players:Array(8).fill(''),results:{},triples:{},layout:'mirror',countAnnual:true,status:'draft'};BRACKETS.push(b);}

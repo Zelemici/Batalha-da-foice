@@ -375,7 +375,11 @@
         "2020": 4,
         "2021": 2,
         "2022": 4
-      }
+      },
+      "aliases": [
+        "RD",
+        "RD10"
+      ]
     },
     {
       "id": "m1795186037555",
@@ -453,6 +457,134 @@
       "titles": {
         "2026": 5
       }
+    },
+    {
+      "id": "m-2026-dec-tiochico",
+      "name": "Tio Chico",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-peke",
+      "name": "Peke",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {
+        "2026": 1
+      },
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-guillen",
+      "name": "Guillen",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-hard",
+      "name": "Hard",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-henri",
+      "name": "Henri",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "hist2026-jamal",
+      "name": "Jamal",
+      "city": "",
+      "photo": "",
+      "titles": {},
+      "unknownTitles": 1,
+      "aliases": [],
+      "archiveEditionIds": [
+        {
+          "number": 193,
+          "year": null,
+          "status": "vinculado",
+          "special": "",
+          "format": "dupla"
+        }
+      ]
+    },
+    {
+      "id": "m-2026-dec-pekena",
+      "name": "Pekena",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-hidra",
+      "name": "Hidra",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "m-2026-dec-jottav",
+      "name": "Jotta V",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
+    },
+    {
+      "id": "hist2026-goiaba",
+      "name": "Goiaba",
+      "city": "",
+      "photo": "",
+      "titles": {},
+      "unknownTitles": 1,
+      "aliases": [],
+      "archiveEditionIds": [
+        {
+          "number": 189,
+          "year": null,
+          "status": "vinculado",
+          "special": "",
+          "format": "individual"
+        }
+      ]
+    },
+    {
+      "id": "m-2026-dec-drag",
+      "name": "Drag",
+      "city": "",
+      "photo": "",
+      "cut": false,
+      "titles": {},
+      "unknownTitles": 0,
+      "aliases": []
     }
   ],
   "cfg": {
@@ -542,7 +674,32 @@
       "theme": "Preto absoluto",
       "ft": "Oswald"
     },
-    "layout": "classic"
+    "layout": "classic",
+    "v10": {
+      "weeklyHighlights": [
+        {
+          "mcId": "m-2026-dec-pekena",
+          "description": "",
+          "videos": []
+        },
+        {
+          "mcId": "m1793724195971",
+          "description": "",
+          "videos": []
+        },
+        {
+          "mcId": "m1793728651962",
+          "description": "",
+          "videos": []
+        },
+        {
+          "mcId": "m-2026-dec-peke",
+          "description": "",
+          "videos": []
+        }
+      ],
+      "weeklyEditionId": "br-2026-semana-peke"
+    }
   },
   "events": [],
   "gallery": [],
@@ -554,7 +711,128 @@
     "m1794964144637",
     "m1795186360599",
     "m1795187062205",
-    "m1795187410932"
+    "m1795187410932",
+    "m-2026-dec-peke"
   ],
-  "brackets": []
+  "brackets": [
+    {
+      "id": "br-2026-semana-peke",
+      "title": "Edição da semana — Peke campeão",
+      "date": "",
+      "year": 2026,
+      "registeredAt": "2026-12-07",
+      "players": [
+        "Alcantara",
+        "Tio Chico",
+        "Audaz",
+        "R10",
+        "Hard",
+        "Henri",
+        "Antares",
+        "Hidra",
+        "Jamal",
+        "Gaab",
+        "Jotta V",
+        "Goiaba",
+        "Peke",
+        "Guillen",
+        "Pekena",
+        "DestroAk"
+      ],
+      "results": {
+        "0-0": {
+          "winner": "Alcantara",
+          "score": "2×0"
+        },
+        "0-1": {
+          "winner": "Audaz",
+          "score": "2×0"
+        },
+        "0-2": {
+          "winner": "Hard",
+          "score": "2×1"
+        },
+        "0-3": {
+          "winner": "Antares",
+          "score": "2×1"
+        },
+        "0-4": {
+          "winner": "Jamal",
+          "score": "2×0"
+        },
+        "0-5": {
+          "winner": "Jotta V",
+          "score": "2×1"
+        },
+        "0-6": {
+          "winner": "Peke",
+          "score": "2×1"
+        },
+        "0-7": {
+          "winner": "Pekena",
+          "score": "2×0"
+        },
+        "1-0": {
+          "winner": "Alcantara",
+          "score": "2×0"
+        },
+        "1-1": {
+          "winner": "Antares",
+          "score": "2×1"
+        },
+        "1-2": {
+          "winner": "Jamal",
+          "score": "2×1"
+        },
+        "1-3": {
+          "winner": "Peke",
+          "score": "2×1"
+        },
+        "2-0": {
+          "winner": "Antares",
+          "score": "2×0"
+        },
+        "2-1": {
+          "winner": "Peke",
+          "score": "2×0"
+        },
+        "3-0": {
+          "winner": "Peke",
+          "score": "2×0"
+        }
+      },
+      "triples": {},
+      "playIn": {
+        "players": [
+          "J²",
+          "Indio",
+          "Drag"
+        ],
+        "winner": "J²",
+        "score": "",
+        "slot": 7,
+        "preWinner": "J²",
+        "preScore": "2×1",
+        "firstOrder": [
+          0,
+          6,
+          2,
+          4,
+          1,
+          7,
+          3,
+          5
+        ]
+      },
+      "layout": "columns",
+      "countAnnual": true,
+      "status": "published",
+      "awardsTitle": true,
+      "titleLink": {
+        "mcId": "m-2026-dec-peke",
+        "year": "2026",
+        "ordinal": 1
+      }
+    }
+  ]
 }
